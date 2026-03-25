@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linwei Tao — Publications</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #333;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 5rem 2rem 6rem;
+  }
+
+  header { margin-bottom: 3rem; }
+
+  .eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #c0392b;
+    margin-bottom: 0.9rem;
+  }
+
+  header h1 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700;
+    color: #111;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  header p { font-size: 0.88rem; color: #999; }
+
+  .divider {
+    width: 2.5rem; height: 2px;
+    background: #c0392b; border-radius: 2px;
+    margin: 2rem 0 2rem;
+  }
+
+  /* Filter bar */
+  .filter-bar { margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.45rem; }
+
+  .filter-row { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+
+  .filter-sep { width: 1px; height: 1.1em; background: #e5e5e5; margin: 0 0.15rem; }
+
+  .filter-btn {
+    padding: 0.2rem 0.65rem;
+    border: 1.5px solid #ddd; border-radius: 20px;
+    font-size: 0.72rem; cursor: pointer;
+    color: #888; background: #fff;
+    font-family: inherit; outline: none; line-height: 1.6;
+    transition: all 0.15s; user-select: none;
+  }
+  .filter-btn.active { border-color: #c0392b; color: #c0392b; background: #fff5f4; }
+  .filter-btn:hover:not(.active) { border-color: #bbb; color: #555; }
+
+  /* Section label */
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: #bbb;
+    margin-bottom: 0.9rem;
+  }
+
+  /* Year group */
+  .year-group { margin-bottom: 2.5rem; }
+  .year-heading {
+    font-size: 0.68rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #ccc;
+    margin-bottom: 0.75rem; padding-bottom: 0.4rem;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  /* Pub card */
+  .pub-card {
+    display: flex; gap: 1.2rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #f5f5f5;
+  }
+  .pub-card:last-child { border-bottom: none; }
+  .pub-card.hidden { display: none; }
+
+  .pub-num {
+    font-size: 0.68rem; color: #ccc;
+    font-variant-numeric: tabular-nums;
+    min-width: 1.4rem; padding-top: 0.15rem;
+    text-align: right; flex-shrink: 0;
+  }
+
+  .pub-body { flex: 1; min-width: 0; }
+
+  .pub-title {
+    font-size: 0.93rem; font-weight: 600;
+    color: #111; line-height: 1.4;
+    margin-bottom: 0.25rem;
+  }
+
+  .pub-authors {
+    font-size: 0.78rem; color: #888;
+    line-height: 1.5; margin-bottom: 0.25rem;
+  }
+
+  .pub-venue {
+    font-size: 0.75rem; color: #aaa;
+    margin-bottom: 0.4rem;
+  }
+
+  .venue-badge {
+    display: inline-block;
+    font-size: 0.62rem; letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem; border-radius: 3px;
+    margin-right: 0.35rem; font-weight: 600;
+    text-transform: uppercase;
+  }
+  .badge-ccfa { background: #fff0ee; color: #c0392b; }
+  .badge-ccfb { background: #fff5e6; color: #d68910; }
+  .badge-corea { background: #eef5ff; color: #2e6da4; }
+  .badge-preprint { background: #f5f5f5; color: #aaa; }
+  .badge-spotlight { background: #fff0ee; color: #c0392b; font-weight: 700; }
+
+  .pub-links { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.3rem; }
+  .pub-link {
+    font-size: 0.7rem; color: #aaa;
+    text-decoration: none; padding: 0.1rem 0;
+    border-bottom: 1px solid #e5e5e5;
+    transition: color 0.12s, border-color 0.12s;
+  }
+  .pub-link:hover { color: #c0392b; border-color: #c0392b; }
+
+  #no-results { color: #aaa; font-size: 0.85rem; margin: 2rem 0; display: none; }
+
+  footer {
+    position: fixed; bottom: 1.5rem;
+    left: 0; right: 0; text-align: center;
+    font-size: 0.62rem; color: #ddd;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <p class="eyebrow">Linwei Tao</p>
+    <h1>Publications</h1>
+    <p>Peer-reviewed papers, workshop papers, and preprints.</p>
+  </header>
+
+  <div class="divider"></div>
+
+  <div class="filter-bar">
+    <div class="filter-row">
+      <button class="filter-btn" data-filter="first-author">First Author</button>
+      <span class="filter-sep"></span>
+      <button class="filter-btn" data-filter="ccfa" data-group="rank">CCF-A</button>
+      <button class="filter-btn" data-filter="ccfb" data-group="rank">CCF-B</button>
+      <button class="filter-btn" data-filter="corea" data-group="rank">CORE A*</button>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn" data-filter="calibration" data-group="topic">Calibration</button>
+      <button class="filter-btn" data-filter="llm" data-group="topic">LLM / LVLM</button>
+      <button class="filter-btn" data-filter="diffusion" data-group="topic">Diffusion Models</button>
+      <button class="filter-btn" data-filter="3dvision" data-group="topic">3D Vision</button>
+    </div>
+  </div>
+
+  <div id="pub-list">
+
+    <!-- 2026 -->
+    <div class="year-group" data-year="2026">
+      <div class="year-heading">2026</div>
+
+      <div class="pub-card" data-tags="ccfa corea calibration" data-preprint="0">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">WATS: Wavelet-Aware Temperature Scaling for Reliable Graph Neural Networks</div>
+          <div class="pub-authors">Xiaoyang Li, <strong>Linwei Tao</strong>, Haohui Lu, Minjing Dong, Junbin Gao, Chang Xu.</div>
+          <div class="pub-venue">
+            <span class="venue-badge badge-ccfa">CCF-A</span>
+            <span class="venue-badge badge-corea">CORE A*</span>
+            International Conference on Learning Representations <strong>(ICLR)</strong>, 2026.
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card" data-tags="" data-preprint="0">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">Task-Adaptive Continual Learning of Vision Language Models via Prototype Routing and Prompt</div>
+          <div class="pub-authors">Lei Pan, Z. Lu, Yuan Zheng, C. Yan, H. Wen, <strong>Linwei Tao</strong>, Chang Xu.</div>
+          <div class="pub-venue"><strong>Neurocomputing</strong>, 2026.</div>
+        </div>
+      </div>
+
+      <div class="pub-card" data-tags="first-author calibration" data-preprint="1">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">Confidence Calibration under Ambiguous Ground Truth</div>
+          <div class="pub-authors"><strong>Linwei Tao</strong>, Haoyang Luo, Minjing Dong, Chang Xu.</div>
+          <div class="pub-venue">
+            <span class="venue-badge badge-preprint">Preprint</span>
+            arXiv:2603.22879, 2026.
+          </div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/abs/2603.22879" target="_blank" rel="noopener">Paper</a>
+            <a class="pub-link" href="https://github.com/Linwei94/CalibrationAGT" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2025 -->
+    <div class="year-group" data-year="2025">
+      <div class="year-heading">2025</div>
+
+      <div class="pub-card" data-tags="ccfa corea calibration" data-preprint="0">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">Beyond One-Hot Labels: Semantic Mixing for Model Calibration</div>
+          <div class="pub-authors">Haoyang Luo, <strong>Linwei Tao</strong>, Minjing Dong, Chang Xu.</div>
+          <div class="pub-venue">
+            <span class="venue-badge badge-ccfa">CCF-A</span>
+            <span class="venue-badge badge-corea">CORE A*</span>
+            International Conference on Machine Learning <strong>(ICML)</strong>, 2025.
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card" data-tags="ccfa corea calibration" data-preprint="0">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">Uncertainty Weighted Gradients for Model Calibration</div>
+          <div class="pub-authors">Jinxu Lin, <strong>Linwei Tao</strong>, Minjing Dong, Chang Xu.</div>
+          <div class="pub-venue">
+            <span class="venue-badge badge-ccfa">CCF-A</span>
+            <span class="venue-badge badge-corea">CORE A*</span>
+            IEEE/CVF Conference on Computer Vision and Pattern Recognition <strong>(CVPR)</strong>, 2025.
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card" data-tags="ccfa corea diffusion" data-preprint="0">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">Diffusion Attribution Score: Evaluating Training Data Influence in Diffusion Model</div>
+          <div class="pub-authors">Jinxu Lin, <strong>Linwei Tao</strong>, Minjing Dong, Chang Xu.</div>
+          <div class="pub-venue">
+            <span class="venue-badge badge-ccfa">CCF-A</span>
+            <span class="venue-badge badge-corea">CORE A*</span>
+            <span class="venue-badge badge-spotlight">Spotlight 5.1%</span>
+            International Conference on Learning Representations <strong>(ICLR)</strong>, 2025.
+          </div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/pdf/2410.18639" target="_blank" rel="noopener">Paper</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card" data-tags="first-author ccfa corea calibration" data-preprint="0">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">Feature Clipping for Uncertainty Calibration</div>
+          <div class="pub-authors"><strong>Linwei Tao</strong>, Minjing Dong, Chang Xu.</div>
+          <div class="pub-venue">
+            <span class="venue-badge badge-ccfa">CCF-A</span>
+            <span class="venue-badge badge-corea">CORE A*</span>
+            AAAI Conference on Artificial Intelligence <strong>(AAAI)</strong>, 2025.
+          </div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/pdf/2410.19796" target="_blank" rel="noopener">Paper</a>
+            <a class="pub-link" href="https://github.com/Linwei94/AAAI2025-FeatureClipping.git" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card" data-tags="llm" data-preprint="0">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">KG-UQ: Knowledge Graph-Based Uncertainty Quantification for Long Text in Large Language Models</div>
+          <div class="pub-authors">Yingqing Yuan, <strong>Linwei Tao</strong>, Haohui Lu, Matloob Khushi, Imran Razzak, Mark Dras, Jian Yang, Usman Naseem.</div>
+          <div class="pub-venue">International World Wide Web Conference <strong>(WWW)</strong> Workshop, 2025.</div>
+        </div>
+      </div>
+
+      <div class="pub-card" data-tags="first-author llm calibration" data-preprint="1">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">Can Large Language Models Express Uncertainty Like Human?</div>
+          <div class="pub-authors"><strong>Linwei Tao</strong>, Yi-Fan Yeh, Bo Kai, Minjing Dong, Tao Huang, Tom A. Lamb, Jialin Yu, Philip H.S. Torr, Chang Xu.</div>
+          <div class="pub-venue"><span class="venue-badge badge-preprint">Preprint</span>arXiv:2509.24202, 2025.</div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/abs/2509.24202" target="_blank" rel="noopener">Paper</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card" data-tags="first-author llm calibration" data-preprint="1">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">Revisiting Uncertainty Estimation and Calibration of Large Language Models</div>
+          <div class="pub-authors"><strong>Linwei Tao</strong>, Yi-Fan Yeh, Minjing Dong, Tao Huang, Philip Torr, Chang Xu.</div>
+          <div class="pub-venue"><span class="venue-badge badge-preprint">Preprint</span>arXiv:2505.23854, 2025.</div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/abs/2505.23854" target="_blank" rel="noopener">Paper</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card" data-tags="calibration" data-preprint="1">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">Sample Margin-Aware Recalibration of Temperature Scaling</div>
+          <div class="pub-authors">Haolan Guo, <strong>Linwei Tao</strong>, Haoyang Luo, Minjing Dong, Chang Xu.</div>
+          <div class="pub-venue"><span class="venue-badge badge-preprint">Preprint</span>arXiv:2506.23492, 2025.</div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/abs/2506.23492" target="_blank" rel="noopener">Paper</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card" data-tags="llm calibration" data-preprint="1">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">Mitigating Object Hallucinations in Large Vision-Language Models via Attention Calibration</div>
+          <div class="pub-authors">Younan Zhu, <strong>Linwei Tao</strong>, Minjing Dong, Chang Xu.</div>
+          <div class="pub-venue"><span class="venue-badge badge-preprint">Preprint</span>arXiv:2502.01969, 2025.</div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/pdf/2502.01969" target="_blank" rel="noopener">Paper</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card" data-tags="first-author calibration" data-preprint="1">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">Consistency Calibration: Improving Uncertainty Calibration via Consistency among Perturbed Neighbors</div>
+          <div class="pub-authors"><strong>Linwei Tao</strong>, Haolan Guo, Minjing Dong, Chang Xu.</div>
+          <div class="pub-venue"><span class="venue-badge badge-preprint">Preprint</span>arXiv:2410.12295, 2025.</div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/pdf/2410.12295" target="_blank" rel="noopener">Paper</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2024 -->
+    <div class="year-group" data-year="2024">
+      <div class="year-heading">2024</div>
+
+      <div class="pub-card" data-tags="first-author ccfa corea calibration" data-preprint="0">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">A Benchmark Study on Calibration</div>
+          <div class="pub-authors"><strong>Linwei Tao</strong>, Younan Zhu, Haolan Guo, Minjing Dong, Chang Xu.</div>
+          <div class="pub-venue">
+            <span class="venue-badge badge-ccfa">CCF-A</span>
+            <span class="venue-badge badge-corea">CORE A*</span>
+            International Conference on Learning Representations <strong>(ICLR)</strong>, 2024.
+          </div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://openreview.net/pdf?id=GzNhzX9kVa" target="_blank" rel="noopener">Paper</a>
+            <a class="pub-link" href="https://github.com/Linwei94/calibration-study" target="_blank" rel="noopener">Dataset</a>
+            <a class="pub-link" href="https://github.com/Linwei94/calibration-study/tree/main/plotting" target="_blank" rel="noopener">Code</a>
+            <a class="pub-link" href="https://www.taolinwei.com/calibration-study/">Project Page</a>
+            <a class="pub-link" href="https://iclr.cc/media/PosterPDFs/ICLR%202024/19011.png?t=1713511392.4471395" target="_blank" rel="noopener">Poster</a>
+            <a class="pub-link" href="https://docs.google.com/presentation/d/1v7P53fuvA5Fx5k2pP9XoRxlI046btK8L/edit?usp=share_link&ouid=106551419724531857245&rtpof=true&sd=true" target="_blank" rel="noopener">Slides</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card" data-tags="3dvision" data-preprint="0">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">GraphFusion: Integrating Multi-Level Semantic Information with Graph Computing for Enhanced 3D Instance Segmentation</div>
+          <div class="pub-authors">Lei Pan, Wuyang Luan, Yuan Zheng, Junhui Li, <strong>Linwei Tao</strong>, Chang Xu.</div>
+          <div class="pub-venue"><strong>Neurocomputing</strong>, 2024.</div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://www.sciencedirect.com/science/article/pii/S0925231224010580" target="_blank" rel="noopener">Paper</a>
+            <a class="pub-link" href="https://github.com/3171228612/GraphFusion" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card" data-tags="" data-preprint="1">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">Visual Imitation Learning with Calibrated Contrastive Representation</div>
+          <div class="pub-authors">Yunke Wang, <strong>Linwei Tao</strong>, Bo Du, Yutian Lin, Chang Xu.</div>
+          <div class="pub-venue"><span class="venue-badge badge-preprint">Preprint</span>arXiv:2401.11396, 2024.</div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/pdf/2401.11396" target="_blank" rel="noopener">Paper</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2023 -->
+    <div class="year-group" data-year="2023">
+      <div class="year-heading">2023</div>
+
+      <div class="pub-card" data-tags="first-author ccfa corea calibration" data-preprint="0">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">Dual Focal Loss for Calibration</div>
+          <div class="pub-authors"><strong>Linwei Tao</strong>, Minjing Dong, Chang Xu.</div>
+          <div class="pub-venue">
+            <span class="venue-badge badge-ccfa">CCF-A</span>
+            <span class="venue-badge badge-corea">CORE A*</span>
+            International Conference on Machine Learning <strong>(ICML)</strong>, 2023.
+          </div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://proceedings.mlr.press/v202/tao23a/tao23a.pdf" target="_blank" rel="noopener">Paper</a>
+            <a class="pub-link" href="https://github.com/Linwei94/DualFocalLoss" target="_blank" rel="noopener">Code</a>
+            <a class="pub-link" href="https://icml.cc/media/PosterPDFs/ICML%202023/24955.png?t=1687073089.4563115" target="_blank" rel="noopener">Poster</a>
+            <a class="pub-link" href="https://drive.google.com/file/d/1ciWg70O3JSmUKU9wyMHANFL8Pfnx-HIP/view?usp=share_link" target="_blank" rel="noopener">Slides</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card" data-tags="first-author ccfb corea calibration" data-preprint="0">
+        <span class="pub-num"></span>
+        <div class="pub-body">
+          <div class="pub-title">Calibrating a Deep Neural Network with Its Predecessors</div>
+          <div class="pub-authors"><strong>Linwei Tao</strong>, Minjing Dong, Daochang Liu, Changming Sun, Chang Xu.</div>
+          <div class="pub-venue">
+            <span class="venue-badge badge-ccfb">CCF-B</span>
+            <span class="venue-badge badge-corea">CORE A*</span>
+            International Joint Conference on Artificial Intelligence <strong>(IJCAI)</strong>, 2023.
+          </div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://www.ijcai.org/proceedings/2023/0475.pdf" target="_blank" rel="noopener">Paper</a>
+            <a class="pub-link" href="https://github.com/Linwei94/PCS" target="_blank" rel="noopener">Code</a>
+            <a class="pub-link" href="https://colab.research.google.com/drive/1TjwzG962eyOF51zzqlWLwv3Wq-lgMHZM?usp=sharing" target="_blank" rel="noopener">Playground</a>
+            <a class="pub-link" href="https://drive.google.com/file/d/1b_KyAVqdTd8Tx548_XI9PdaFh-A6vOWJ/view?usp=share_link" target="_blank" rel="noopener">Slides</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p id="no-results">No matching publications.</p>
+
+</div>
+
+<footer>taolinwei.com/publications</footer>
+
+<script>
+(function() {
+  var active = [];
+
+  function getGroup(btn) { return btn.dataset.group || null; }
+
+  document.querySelectorAll('.filter-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var f = btn.dataset.filter;
+      var g = getGroup(btn);
+      // topic = single select
+      if (g === 'topic') {
+        var wasActive = btn.classList.contains('active');
+        document.querySelectorAll('.filter-btn[data-group="topic"]').forEach(function(b) {
+          b.classList.remove('active');
+          active = active.filter(function(x) { return x !== b.dataset.filter; });
+        });
+        if (!wasActive) { btn.classList.add('active'); active.push(f); }
+      } else {
+        if (btn.classList.contains('active')) {
+          btn.classList.remove('active');
+          active = active.filter(function(x) { return x !== f; });
+        } else {
+          btn.classList.add('active');
+          active.push(f);
+        }
+      }
+      applyFilter();
+    });
+  });
+
+  function applyFilter() {
+    var rankFilters = [], otherFilters = [];
+    active.forEach(function(f) {
+      var btn = document.querySelector('.filter-btn[data-filter="' + f + '"]');
+      if (btn && btn.dataset.group === 'rank') rankFilters.push(f);
+      else otherFilters.push(f);
+    });
+
+    var cards = document.querySelectorAll('.pub-card');
+    var anyVisible = false;
+
+    cards.forEach(function(card) {
+      var tags = (card.dataset.tags || '').split(' ');
+      var rankMatch = rankFilters.length === 0 || rankFilters.some(function(f) { return tags.indexOf(f) >= 0; });
+      var otherMatch = otherFilters.every(function(f) { return tags.indexOf(f) >= 0; });
+      var show = rankMatch && otherMatch;
+      card.classList.toggle('hidden', !show);
+      if (show) anyVisible = true;
+    });
+
+    // Hide empty year groups
+    document.querySelectorAll('.year-group').forEach(function(g) {
+      var visible = g.querySelectorAll('.pub-card:not(.hidden)').length > 0;
+      g.style.display = visible ? '' : 'none';
+    });
+
+    document.getElementById('no-results').style.display = anyVisible ? 'none' : 'block';
+
+    // Renumber
+    var n = 1;
+    document.querySelectorAll('.pub-card:not(.hidden) .pub-num').forEach(function(el) {
+      el.textContent = n++;
+    });
+  }
+
+  applyFilter(); // initial numbering
+})();
+</script>
+</body>
+</html>
