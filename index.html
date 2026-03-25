@@ -138,6 +138,14 @@
 
   #no-results { color: #aaa; font-size: 0.85rem; margin: 2rem 0; display: none; }
 
+  .pub-stats {
+    display: flex; gap: 1.2rem; flex-wrap: wrap;
+    margin-bottom: 1.5rem; padding: 0.65rem 0;
+    border-top: 1px solid #f0f0f0; border-bottom: 1px solid #f0f0f0;
+  }
+  .pub-stat { font-size: 0.72rem; color: #bbb; }
+  .pub-stat strong { color: #555; font-weight: 600; }
+
   footer {
     position: fixed; bottom: 1.5rem;
     left: 0; right: 0; text-align: center;
@@ -156,6 +164,13 @@
   </header>
 
   <div class="divider"></div>
+
+  <div id="pub-stats" class="pub-stats">
+    <span class="pub-stat"><strong id="cnt-total">0</strong> papers</span>
+    <span class="pub-stat"><strong id="cnt-first">0</strong> first-author</span>
+    <span class="pub-stat"><strong id="cnt-published">0</strong> published</span>
+    <span class="pub-stat"><strong id="cnt-preprint">0</strong> preprints</span>
+  </div>
 
   <div class="filter-bar">
     <div class="filter-row">
@@ -513,11 +528,19 @@
 
     document.getElementById('no-results').style.display = anyVisible ? 'none' : 'block';
 
-    // Renumber
-    var n = 1;
-    document.querySelectorAll('.pub-card:not(.hidden) .pub-num').forEach(function(el) {
-      el.textContent = n++;
+    // Renumber + count
+    var n = 0, nFirst = 0, nPublished = 0, nPreprint = 0;
+    document.querySelectorAll('.pub-card:not(.hidden)').forEach(function(card) {
+      n++;
+      card.querySelector('.pub-num').textContent = n;
+      var tags = (card.dataset.tags || '').split(' ');
+      if (tags.indexOf('first-author') >= 0) nFirst++;
+      if (card.dataset.preprint === '1') nPreprint++; else nPublished++;
     });
+    document.getElementById('cnt-total').textContent = n;
+    document.getElementById('cnt-first').textContent = nFirst;
+    document.getElementById('cnt-published').textContent = nPublished;
+    document.getElementById('cnt-preprint').textContent = nPreprint;
   }
 
   applyFilter(); // initial numbering
